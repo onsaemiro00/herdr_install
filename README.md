@@ -7,7 +7,9 @@ herdr.exe	                Herdr CLI 실행 파일
 ConPTY 런타임	            Windows 터미널 관련 실행 구성요소
 
 ① Herdr 실행 파일 다운로드
+
 herdr-windows-x86_64.zip
+
     ├── herdr.exe
     ├── conpty
     │   ├── conpty.dll
@@ -20,15 +22,19 @@ herdr-windows-x86_64.zip
 주의: ZIP을 풀어서 herdr.exe만 복사하면 안 됩니다. 터미널 기능에 필요한 ConPTY 파일도 함께 설치해야 합니다.
 
 ② 공식 설치 스크립트 다운로드
+
 | install.ps1 |
+
 이 스크립트는 GitHub 소스 코드를 빌드하는 프로그램이 아닙니다. 이미 빌드된 Herdr 실행 파일을 설치하는 프로그램입니다.
 
 ③ SHA256 확인값
+
 현재 v0.9.5 공식 배포 매니페스트에 등록된 Windows ZIP의 SHA256 값입니다.
 d2c6c9c971c43a0bfdde8c692a9a1a7a45c3e4807cd01ae45662b4734fac1cbf
 
 ## 외부 PC 다운로드 폴더 구성
 D:\Herdr-Offline
+
     ├── herdr-windows-x86_64.zip
     ├── install.ps1
     └── install-herdr-offline.ps1
@@ -57,6 +63,7 @@ LocalPackageSha256	    파일 무결성 확인값
 
 ## 사내 PC로 파일 반입
 D:\Herdr-Offline
+
     ├── herdr-windows-x86_64.zip
     ├── install.ps1
     └── install-herdr-offline.ps1
@@ -77,6 +84,7 @@ herdr --help
 
 ## 설치 경로와 파일 구조
 C:\Users\사용자명\.herdr
+
     └── packages
         └── standalone
             ├── current
