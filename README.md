@@ -8,8 +8,7 @@ ConPTY 런타임	            Windows 터미널 관련 실행 구성요소
 
 ① Herdr 실행 파일 다운로드
 
-herdr-windows-x86_64.zip
-
+    herdr-windows-x86_64.zip
     ├── herdr.exe
     ├── conpty
     │   ├── conpty.dll
@@ -33,8 +32,7 @@ herdr-windows-x86_64.zip
 d2c6c9c971c43a0bfdde8c692a9a1a7a45c3e4807cd01ae45662b4734fac1cbf
 
 ## 외부 PC 다운로드 폴더 구성
-D:\Herdr-Offline
-
+    D:\Herdr-Offline
     ├── herdr-windows-x86_64.zip
     ├── install.ps1
     └── install-herdr-offline.ps1
@@ -62,8 +60,7 @@ LocalPackageSha256	    파일 무결성 확인값
 관리자 권한으로 실행할 필요는 없습니다. 사용자 계정의 설치 경로와 PATH를 사용합니다.
 
 ## 사내 PC로 파일 반입
-D:\Herdr-Offline
-
+    D:\Herdr-Offline
     ├── herdr-windows-x86_64.zip
     ├── install.ps1
     └── install-herdr-offline.ps1
@@ -83,8 +80,7 @@ Get-Command herdr | Format-List Source
 herdr --help
 
 ## 설치 경로와 파일 구조
-C:\Users\사용자명\.herdr
-
+    C:\Users\사용자명\.herdr
     └── packages
         └── standalone
             ├── current
