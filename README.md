@@ -1,4 +1,4 @@
-# herdr_install
+# herdr_offline_install
 
 ## 준비할 파일 리스트 (Windows 11 x64용 공식 배포 파일)
 파일	                     용도
@@ -60,24 +60,44 @@ LocalPackageSha256	    파일 무결성 확인값
 관리자 권한으로 실행할 필요는 없습니다. 사용자 계정의 설치 경로와 PATH를 사용합니다.
 
 ## 사내 PC로 파일 반입
-    D:\Herdr-Offline
-    ├── herdr-windows-x86_64.zip
-    ├── install.ps1
-    └── install-herdr-offline.ps1
+	Herdr-Offline/
+	├─ download/
+	│  ├─ herdr-app-windows-x86_64.tar.gz
+	│  ├─ herdr-core-windows-x86_64.zip
+	│  └─ core-install.ps1
+	└─ scripts/
+	   └─ install-herdr-offline.ps1
+
+## 파일의 체크섬 확인 (전송 과정에서 손상되거나 다른 파일로 바뀌지 않았는지 확인)
+	Get-FileHash .\download\herdr-app-windows-x86_64.tar.gz -Algorithm SHA256
+   -> f3aa46d831b820315c5df0a07be39cbe7e88adbc0c5fbd648ab3c357806621f1
+
+	Get-FileHash .\download\herdr-core-windows-x86_64.zip -Algorithm SHA256
+   -> 453e31fdb4827b087ae0e8e596e73882fe66be0d6c9e9d27afe4a90f8b31d723
 
 ## 사내 PC에서 설치 실행
-하기 스크립트 실행
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install-herdr-offline.ps1
+	하기 스크립트 실행
+	powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-herdr-offline.ps1
+
+## 설치 후 실행
+	herdr-app
+
+## Core 확인
+	herdr-core --version
+	hc --help
+
+	- Core 설치 경로
+	%LOCALAPPDATA%\Programs\herdr-core
 
 ## 설치 검증
 ① 버전 확인
-herdr --version
+	herdr --version
 
 ② 설치 경로 확인
-Get-Command herdr | Format-List Source
+	Get-Command herdr | Format-List Source
 
 ③ 명령어 도움말 확인
-herdr --help
+	herdr --help
 
 ## 설치 경로와 파일 구조
     C:\Users\사용자명\.herdr
@@ -93,3 +113,7 @@ herdr --help
                     │   └── arm64
                     └── THIRD-PARTY-NOTICES
 
+# Herdr App 에서 claude 가 수행되지 않는 다면
+	$ where claude
+	또는
+	$ Get-Command claude
